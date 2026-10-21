@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://bih10wpd3y1n3" path="res://Assets/Textures/Objects/Pads/pad.png" id="7_ir51w"]
 [ext_resource type="Texture2D" uid="uid://cegfohnec8w83" path="res://Assets/Textures/Objects/Blocks/outline-block-variant1.png" id="8_8k47n"]
 [ext_resource type="Texture2D" uid="uid://dlqkt2gcin42k" path="res://Assets/Textures/Objects/Portals/cube-portal.png" id="8_fx05v"]
+[ext_resource type="Script" uid="uid://dest8qeqhfppk" path="res://Scripts/EditorTabs.cs" id="8_pswvd"]
 [ext_resource type="Texture2D" uid="uid://bo2bowy7y2q7s" path="res://Assets/Textures/Objects/Blocks/outline-block-variant2.png" id="9_jnb0j"]
 [ext_resource type="Texture2D" uid="uid://csrw4bfw0s1gv" path="res://Assets/Textures/Objects/Blocks/outline-block-variant3.png" id="10_i66mr"]
 [ext_resource type="Texture2D" uid="uid://f6gp5w7ck7wo" path="res://Assets/Textures/Objects/Blocks/outline-block-variant4.png" id="11_1k7u0"]
@@ -26,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://r4avoivdyuae" path="res://Assets/Textures/Objects/Portals/ship-portal.png" id="20_7v7kd"]
 [ext_resource type="Texture2D" uid="uid://xuk71lsl6ffi" path="res://Assets/Textures/Objects/Portals/ball-portal.png" id="21_pswvd"]
 [ext_resource type="Texture2D" uid="uid://by2d0dig6gfwx" path="res://Assets/Textures/Objects/Portals/wave-portal.png" id="22_df5t7"]
+[ext_resource type="FontFile" uid="uid://w8ct2lq2e77g" path="res://Assets/Fonts/Lexend.ttf" id="28_df5t7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brgpd"]
 bg_color = Color(0.67481464, 0.67481464, 0.6748146, 1)
@@ -147,6 +149,7 @@ layout_mode = 1
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("8_pswvd")
 
 [node name="BuildButton" type="Button" parent="CanvasLayer/ObjectPicker/Tabs" unique_id=1539300413]
 layout_mode = 1
@@ -465,6 +468,32 @@ position = Vector2(50, 50)
 scale = Vector2(0.051757805, 0.051757805)
 texture = ExtResource("22_df5t7")
 
+[node name="Edit" type="Control" parent="CanvasLayer/ObjectPicker" unique_id=111389554]
+visible = false
+anchors_preset = 0
+offset_left = 331.0
+offset_right = 1920.0
+offset_bottom = 328.0
+
+[node name="Label" type="Label" parent="CanvasLayer/ObjectPicker/Edit" unique_id=711165770]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -112.5
+offset_top = -11.5
+offset_right = 112.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("28_df5t7")
+theme_override_font_sizes/font_size = 74
+text = "Click on an object to select it!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="TopRightButtons" type="Control" parent="CanvasLayer" unique_id=606997229]
 layout_mode = 3
 anchors_preset = 1
@@ -527,3 +556,5 @@ theme_override_font_sizes/font_size = 40
 text = "Options"
 
 [connection signal="pressed" from="CanvasLayer/Playtest" to="CanvasLayer/Playtest/PlaytestLogic" method="_on_playtest_pressed"]
+[connection signal="pressed" from="CanvasLayer/ObjectPicker/Tabs/BuildButton" to="CanvasLayer/ObjectPicker/Tabs" method="_on_build_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/ObjectPicker/Tabs/EditButton" to="CanvasLayer/ObjectPicker/Tabs" method="_on_edit_button_pressed"]

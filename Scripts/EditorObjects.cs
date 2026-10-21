@@ -7,7 +7,12 @@ public partial class EditorObjects : Node2D {
         var mousePos = GetViewport().GetMousePosition();
         bool mouseOverUI = GetViewport().GuiGetHoveredControl() != null;
 
-        if (Input.IsActionJustPressed("PlaceObject") && mousePos.Y < 680f && !mouseOverUI) {
+        if (
+            Input.IsActionJustPressed("PlaceObject") &&
+            mousePos.Y < 680f &&
+            !mouseOverUI &&
+            GetNode<TabContainer>("/root/Editor/CanvasLayer/ObjectPicker/Build").Visible == true
+        ) {
             float gridSize = 120f;
             Vector2 gridOrigin = new Vector2(0, 666);
 
