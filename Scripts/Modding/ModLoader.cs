@@ -11,17 +11,21 @@ using System.Reflection.Metadata;
 // The mod source files are compiled in-memory using Roslyn (Microsoft.CodeAnalysis),
 // then loaded as assemblies and initialized by calling their Mod.Init() method.
 public partial class ModLoader : Node {
+    public static bool ModLoaderEnabled = false;
+
     // Called when the node enters the scene tree.
     // Sets up assembly resolution, hooks into the node-added signal, then loads all mods.
     public override void _Ready() {
-        // Register a fallback handler for when .NET can't find an assembly on its own.
-        // This lets us redirect lookups to already-loaded assemblies or known disk locations.
-        AppDomain.CurrentDomain.AssemblyResolve += ResolveAssembly;
+        if (ModLoaderEnabled) {
+            // Register a fallback handler for when .NET can't find an assembly on its own.
+            // This lets us redirect lookups to already-loaded assemblies or known disk locations.
+            AppDomain.CurrentDomain.AssemblyResolve += ResolveAssembly;
 
-        // Hook into the scene tree so we can notify mods whenever a new node is added.
-        GetTree().NodeAdded += OnNodeAdded;
+            // Hook into the scene tree so we can notify mods whenever a new node is added.
+            GetTree().NodeAdded += OnNodeAdded;
 
-        LoadAllMods();
+            LoadAllMods();
+        }
     }
 
     // A registry that maps a node type name or scene path to a list of callbacks.
